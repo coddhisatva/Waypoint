@@ -114,10 +114,9 @@ class LocationManager: NSObject, ObservableObject {
         // Calculate alignment error (signed and absolute)
         let currentHeading = current.heading
         alignmentError = calculateSignedAlignmentError(currentHeading: currentHeading, targetBearing: bearingToDestination)
-        let degreesOffTarget = abs(alignmentError)
-        
-        // Update haptic service with alignment info
-        hapticService.updateAlignmentFeedback(degreesOffTarget: degreesOffTarget)
+
+        // Update haptic service with alignment info (pass signed value for L/R feedback)
+        hapticService.updateAlignmentFeedback(degreesOffTarget: alignmentError)
     }
     
     /// Calculates signed alignment error (+ = right, - = left)
